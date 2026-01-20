@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio V | Services</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.0/lucide.min.js"></script>
+    <style>
+        :root {
+            --bg: #fef3c7;
+            --text: #1f2937;
+            --accent: #f59e0b;
+            --glow: rgba(245, 158, 11, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle at 20% 80%, var(--accent) 0%, transparent 50%);
+            opacity: 0.03;
+            animation: inkSpread 15s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes inkSpread {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.03; }
+            50% { transform: scale(1.5) rotate(180deg); opacity: 0.06; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .header h1 {
+            font-size: clamp(3.5rem, 9vw, 6rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent), #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+            letter-spacing: -3px;
+            position: relative;
+        }
+
+        .header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+            transform: translateX(-50%);
+            transition: width 0.6s ease;
+        }
+
+        .header p {
+            font-size: 1.4rem;
+            color: #6b7280;
+            max-width: 500px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        
+        .service {
+            perspective: 1000px;
+            height: 420px;
+            cursor: pointer;
+        }
+
+        .service-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform-style: preserve-3d;
+        }
+
+        .service:hover .service-inner {
+            transform: rotateY(10deg) rotateX(5deg) translateZ(40px);
+        }
+
+        .service-front {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 28px;
+            padding: 50px 40px;
+            text-align: center;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .service:hover .service-front {
+            box-shadow: 0 40px 80px rgba(245, 158, 11, 0.2);
+            border-color: var(--accent);
+        }
+
+        
+        .icon-container {
+            position: relative;
+            height: 100px;
+            margin-bottom: 30px;
+        }
+
+        .icon-main {
+            width: 90px;
+            height: 90px;
+            background: rgba(245, 158, 11, 0.15);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            color: var(--accent);
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 2;
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.2);
+        }
+
+        .service:hover .icon-main {
+            background: linear-gradient(135deg, var(--accent), #d97706);
+            color: white;
+            transform: translateX(-50%) scale(1.2) translateZ(20px);
+            box-shadow: 0 20px 50px rgba(245, 158, 11, 0.4);
+        }
+
+        
+        .icon-orbit1 {
+            position: absolute;
+            font-size: 1.3rem;
+            color: var(--accent);
+            opacity: 0.6;
+            transition: all 0.6s ease;
+        }
+
+        .service:hover .icon-orbit1 {
+            opacity: 1;
+            color: var(--accent);
+            transform: translateZ(10px);
+        }
+
+        .service h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--text);
+            transition: all 0.4s ease;
+        }
+
+        .service:hover h3 {
+            color: var(--accent);
+            text-shadow: 0 2px 10px var(--glow);
+        }
+
+        .service p {
+            color: #6b7280;
+            line-height: 1.7;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        
+        .web .icon-orbit1:nth-child(2) { top: 8px; right: 12px; }
+        .web .icon-orbit1:nth-child(3) { bottom: 8px; left: 12px; }
+        
+        .graphic .icon-orbit1:nth-child(2) { top: 10px; right: 10px; }
+        
+        .mobile .icon-orbit1:nth-child(2) { bottom: 10px; right: 10px; }
+        
+        .video .icon-orbit1:nth-child(2) { top: 8px; right: 10px; }
+        .video .icon-orbit1:nth-child(3) { bottom: 10px; left: 12px; }
+
+        @media (max-width: 768px) {
+            .container { padding: 50px 15px; }
+            .services { grid-template-columns: 1fr; gap: 30px; }
+            .service:hover .service-inner { transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Services</h1>
+            <p>Where craft meets conversion through thoughtful digital experiences.</p>
+        </header>
+
+        <div class="services">
+            
+            <div class="service web">
+                <div class="service-inner">
+                    <div class="service-front">
+                        <div class="icon-container">
+                            <i class="icon-main" data-lucide="globe"></i>
+                            <i class="icon-orbit1" data-lucide="code"></i>
+                            <i class="icon-orbit1" data-lucide="monitor"></i>
+                        </div>
+                        <h3>Web Design</h3>
+                        <p>Beautiful, fast websites that work perfectly on every device and drive real results.</p>
+                    </div>
+                </div>
+            </div>
+
+           
+            <div class="service graphic">
+                <div class="service-inner">
+                    <div class="service-front">
+                        <div class="icon-container">
+                            <i class="icon-main" data-lucide="palette"></i>
+                            <i class="icon-orbit1" data-lucide="brush"></i>
+                        </div>
+                        <h3>Graphic Design</h3>
+                        <p>Brand identities and visuals that stand out and connect emotionally with your audience.</p>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="service mobile">
+                <div class="service-inner">
+                    <div class="service-front">
+                        <div class="icon-container">
+                            <i class="icon-main" data-lucide="smartphone"></i>
+                            <i class="icon-orbit1" data-lucide="download"></i>
+                        </div>
+                        <h3>Mobile Apps</h3>
+                        <p>Native iOS & Android apps built for performance and user delight.</p>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="service video">
+                <div class="service-inner">
+                    <div class="service-front">
+                        <div class="icon-container">
+                            <i class="icon-main" data-lucide="video"></i>
+                            <i class="icon-orbit1" data-lucide="zap"></i>
+                            <i class="icon-orbit1" data-lucide="play"></i>
+                        </div>
+                        <h3>Video Animations</h3>
+                        <p>Motion graphics and explainer videos that tell your story in seconds.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
